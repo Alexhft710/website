@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artemis AI</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #02070b;
+            color: #00eaff;
+            font-family: Arial, sans-serif;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* ==============================
+           TRANSPARENT TOP BAR
+           ============================== */
+
+        .topbar {
+            height: 70px;
+            border-bottom: 1px solid rgba(6, 70, 83, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 30px;
+
+            background: transparent;
+
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 7px;
+            text-shadow: 0 0 15px #00eaff;
+        }
+
+        .online {
+            color: #00ff88;
+            font-size: 13px;
+            letter-spacing: 2px;
+        }
+
+        .main {
+            height: calc(100vh - 70px);
+            display: grid;
+            grid-template-columns: 200px 1fr 330px;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .panel {
+            background: #061118;
+            border: 1px solid #064653;
+            border-radius: 5px;
+        }
+
+        .system {
+            padding: 20px;
+        }
+
+        .title {
+            font-size: 13px;
+            letter-spacing: 3px;
+            margin-bottom: 30px;
+        }
+
+        .stat {
+            margin-bottom: 30px;
+        }
+
+        .label {
+            color: #64828a;
+            font-size: 11px;
+            letter-spacing: 2px;
+        }
+
+        .value {
+            color: white;
+            font-size: 25px;
+            margin-top: 5px;
+        }
+
+        .bar {
+            width: 100%;
+            height: 4px;
+            background: #10272e;
+            margin-top: 8px;
+        }
+
+        .fill {
+            height: 100%;
+            width: 50%;
+            background: #00eaff;
+            box-shadow: 0 0 10px #00eaff;
+        }
+
+        .core-area {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .core {
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ring {
+            position: absolute;
+            border-radius: 50%;
+            border: 2px solid #007c91;
+        }
+
+        .ring-one {
+            width: 300px;
+            height: 300px;
+            animation: rotate 10s linear infinite;
+        }
+
+        .ring-two {
+            width: 240px;
+            height: 240px;
+            border-color: #00eaff;
+            border-style: dashed;
+            animation: reverseRotate 7s linear infinite;
+        }
+
+        .ring-three {
+            width: 180px;
+            height: 180px;
+            border-color: #005364;
+            animation: pulse 2s infinite;
+        }
+
+        .orb {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: #00d9ff;
+            box-shadow:
+                0 0 20px #00eaff,
+                0 0 50px #00eaff,
+                0 0 90px #008ca3;
+            animation: orbPulse 2s infinite;
+        }
+
+        .core-text {
+            position: absolute;
+            bottom: -60px;
+            font-size: 14px;
+            letter-spacing: 5px;
+        }
+
+        .state {
+            margin-top: 90px;
+            color: #64828a;
+            font-size: 12px;
+            letter-spacing: 3px;
+        }
+
+        .chat {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            min-height: 0;
+        }
+
+        .messages {
+            flex: 1;
+            overflow-y: auto;
+            margin-bottom: 15px;
+        }
+
+        .message {
+            margin-bottom: 20px;
+        }
+
+        .speaker {
+            color: #52727a;
+            font-size: 10px;
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+        }
+
+        .text {
+            color: #d1faff;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .input-area {
+            display: flex;
+            gap: 5px;
+        }
+
+        input {
+            flex: 1;
+            background: #02090d;
+            border: 1px solid #075362;
+            color: white;
+            padding: 12px;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #00eaff;
+        }
+
+        button {
+            background: #00eaff;
+            border: none;
+            padding: 0 15px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: white;
+            box-shadow: 0 0 15px #00eaff;
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes reverseRotate {
+            from {
+                transform: rotate(360deg);
+            }
+
+            to {
+                transform: rotate(0deg);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                opacity: 0.5;
+            }
+
+            50% {
+                transform: scale(1.08);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 0.5;
+            }
+        }
+
+        @keyframes orbPulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.12);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @media (max-width: 900px) {
+            body {
+                overflow: auto;
+            }
+
+            .main {
+                height: auto;
+                grid-template-columns: 1fr;
+            }
+
+            .system {
+                display: none;
+            }
+
+            .core-area {
+                min-height: 450px;
+            }
+
+            .chat {
+                min-height: 400px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="topbar">
+        <div class="logo">ARTEMIS</div>
+        <div class="online">● SYSTEM ONLINE</div>
+    </header>
+
+    <main class="main">
+
+        <section class="panel system">
+
+            <div class="title">SYSTEM</div>
+
+            <div class="stat">
+                <div class="label">CPU</div>
+                <div class="value" id="cpu">42%</div>
+
+                <div class="bar">
+                    <div class="fill" id="cpuBar"></div>
+                </div>
+            </div>
+
+            <div class="stat">
+                <div class="label">MEMORY</div>
+                <div class="value" id="memory">58%</div>
+
+                <div class="bar">
+                    <div class="fill" id="memoryBar"></div>
+                </div>
+            </div>
+
+            <div class="stat">
+                <div class="label">TIME</div>
+                <div class="value" id="clock">00:00</div>
+            </div>
+
+        </section>
+
+
+        <section class="core-area">
+
+            <div class="core">
+
+                <div class="ring ring-one"></div>
+                <div class="ring ring-two"></div>
+                <div class="ring ring-three"></div>
+
+                <div class="orb"></div>
+
+                <div class="core-text">
+                    ARTEMIS
+                </div>
+
+            </div>
+
+            <div class="state" id="state">
+                AWAITING COMMAND
+            </div>
+
+        </section>
+
+
+        <section class="panel chat">
+
+            <div class="title">
+                ARTEMIS LOG
+            </div>
+
+            <div class="messages" id="messages">
+
+                <div class="message">
+
+                    <div class="speaker">
+                        ARTEMIS
+                    </div>
+
+                    <div class="text">
+                        Artemis simulated brain initialized.
+                        Awaiting command.
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="input-area">
+
+                <input
+                    id="command"
+                    type="text"
+                    placeholder="Talk to Artemis..."
+                >
+
+                <button id="sendButton">
+                    SEND
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script>
+
+        // =====================================
+        // ARTEMIS SIMULATED BRAIN
+        // =====================================
+
+        const memory = [];
+
+
+        function think(command) {
+
+            const text = command.toLowerCase();
+
+
+            if (text.includes("hello") ||
+                text.includes("hi") ||
+                text.includes("hey")) {
+
+                return "Hello. Artemis is online and ready.";
+
+            }
+
+
+            if (text.includes("who are you")) {
+
+                return "I am Artemis, your personal AI assistant.";
+
+            }
+
+
+            if (text.includes("what time") ||
+                text === "time") {
+
+                return "The current time is " +
+                    new Date().toLocaleTimeString();
+
+            }
+
+
+            if (text.includes("what date") ||
+                text === "date") {
+
+                return "Today is " +
+                    new Date().toLocaleDateString();
+
+            }
+
+
+            if (text.includes("status")) {
+
+                return "All simulated Artemis systems are operational.";
+
+            }
+
+
+            if (text.includes("joke")) {
+
+                const jokes = [
+                    "Why do programmers prefer dark mode? Because light attracts bugs.",
+                    "I would tell you a UDP joke, but you might not get it.",
+                    "My circuits are operational. My sense of humour is still loading."
+                ];
+
+                const number =
+                    Math.floor(
+                        Math.random() * jokes.length
+                    );
+
+                return jokes[number];
+
+            }
+
+
+            if (text.startsWith("remember ")) {
+
+                const note =
+                    command.substring(9).trim();
+
+                if (note.length > 0) {
+
+                    memory.push(note);
+
+                    return "Understood. I will remember that.";
+
+                }
+
+            }
+
+
+            if (text.includes("what do you remember")) {
+
+                if (memory.length === 0) {
+
+                    return "I don't have anything stored in memory yet.";
+
+                }
+
+                return "I remember: " +
+                    memory.join(", ") +
+                    ".";
+
+            }
+
+
+            if (text.includes("open google")) {
+
+                window.open(
+                    "https://www.google.com",
+                    "_blank"
+                );
+
+                return "Opening Google.";
+
+            }
+
+
+            if (text.includes("open youtube")) {
+
+                window.open(
+                    "https://www.youtube.com",
+                    "_blank"
+                );
+
+                return "Opening YouTube.";
+
+            }
+
+
+            if (text.startsWith("search for ")) {
+
+                const search =
+                    command.substring(11).trim();
+
+                window.open(
+                    "https://www.google.com/search?q=" +
+                    encodeURIComponent(search),
+                    "_blank"
+                );
+
+                return "Searching Google for " +
+                    search + ".";
+
+            }
+
+
+            if (text.includes("help") ||
+                text.includes("what can you do")) {
+
+                return "I can respond to commands, tell you the time and date, remember notes, recall memories, open websites, search Google, and provide basic conversational responses.";
+
+            }
+
+
+            return "Command received. My simulated reasoning core is processing your request.";
+
+        }
+
+
+        // =====================================
+        // ADD MESSAGE
+        // =====================================
+
+        function addMessage(
+            speaker,
+            message
+        ) {
+
+            const container =
+                document.getElementById(
+                    "messages"
+                );
+
+            const wrapper =
+                document.createElement(
+                    "div"
+                );
+
+            wrapper.className =
+                "message";
+
+
+            const speakerElement =
+                document.createElement(
+                    "div"
+                );
+
+            speakerElement.className =
+                "speaker";
+
+            speakerElement.textContent =
+                speaker;
+
+
+            const textElement =
+                document.createElement(
+                    "div"
+                );
+
+            textElement.className =
+                "text";
+
+            textElement.textContent =
+                message;
+
+
+            wrapper.appendChild(
+                speakerElement
+            );
+
+            wrapper.appendChild(
+                textElement
+            );
+
+            container.appendChild(
+                wrapper
+            );
+
+            container.scrollTop =
+                container.scrollHeight;
+        }
+
+
+        // =====================================
+        // SEND COMMAND
+        // =====================================
+
+        function sendCommand() {
+
+            const input =
+                document.getElementById(
+                    "command"
+                );
+
+            const command =
+                input.value.trim();
+
+
+            if (command === "") {
+                return;
+            }
+
+
+            addMessage(
+                "YOU",
+                command
+            );
+
+
+            input.value = "";
+
+
+            const state =
+                document.getElementById(
+                    "state"
+                );
+
+            state.textContent =
+                "THINKING";
+
+
+            setTimeout(
+                function() {
+
+                    const response =
+                        think(command);
+
+
+                    addMessage(
+                        "ARTEMIS",
+                        response
+                    );
+
+
+                    state.textContent =
+                        "AWAITING COMMAND";
+
+                },
+                600
+            );
+        }
+
+
+        // =====================================
+        // SEND BUTTON
+        // =====================================
+
+        document
+            .getElementById("sendButton")
+            .addEventListener(
+                "click",
+                sendCommand
+            );
+
+
+        // =====================================
+        // ENTER KEY
+        // =====================================
+
+        document
+            .getElementById("command")
+            .addEventListener(
+                "keydown",
+                function(event) {
+
+                    if (
+                        event.key === "Enter"
+                    ) {
+
+                        sendCommand();
+
+                    }
+
+                }
+            );
+
+
+        // =====================================
+        // CLOCK
+        // =====================================
+
+        function updateClock() {
+
+            document.getElementById(
+                "clock"
+            ).textContent =
+                new Date().toLocaleTimeString();
+
+        }
+
+        setInterval(
+            updateClock,
+            1000
+        );
+
+        updateClock();
+
+
+        // =====================================
+        // SIMULATED SYSTEM MONITOR
+        // =====================================
+
+        function updateSystem() {
+
+            const cpu =
+                Math.floor(
+                    Math.random() * 40
+                ) + 20;
+
+
+            const memory =
+                Math.floor(
+                    Math.random() * 30
+                ) + 40;
+
+
+            document.getElementById(
+                "cpu"
+            ).textContent =
+                cpu + "%";
+
+
+            document.getElementById(
+                "memory"
+            ).textContent =
+                memory + "%";
+
+
+            document.getElementById(
+                "cpuBar"
+            ).style.width =
+                cpu + "%";
+
+
+            document.getElementById(
+                "memoryBar"
+            ).style.width =
+                memory + "%";
+        }
+
+
+        setInterval(
+            updateSystem,
+            2000
+        );
+
+        updateSystem();
+
+    </script>
+
+</body>
+</html>
