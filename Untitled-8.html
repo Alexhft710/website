@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Racer Performance Autos — Professional car servicing and repairs. Brakes, diagnostics, engine work, tyres and MOT Preparation. Competitive prices and honest service.">
+  <title>Racer Performance Autos | Professional Car Repairs</title>
+
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+
+    body {
+      background: #fff8ea;
+      color: #2b2b2b;
+      line-height: 1.6;
+    }
+
+
+    /* ==============================================
+       TOP NAVIGATION — TRANSPARENT + LOGO OPTIMIZED
+       ============================================== */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: transparent;
+      border-bottom: 1px solid transparent;
+      transition: background 0.4s ease, border-bottom 0.4s ease, box-shadow 0.4s ease;
+    }
+
+
+    nav.scrolled {
+      background: rgba(30, 25, 15, 0.97);
+      border-bottom: 1px solid #d4955a;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+    }
+
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 12px 25px; /* Slightly tighter fit for logo */
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+
+    .logo {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    /* --- YOUR LOGO — CUSTOMIZED ---
+       Matches your white graphic; brightens on dark nav */
+    .logo-img {
+      height: 52px; /* Perfect size for this logo */
+      width: auto;
+      display: block;
+      transition: all 0.3s ease;
+      object-fit: contain;
+      /* Pure white pops on light background */
+      filter: brightness(1) contrast(1);
+    }
+
+    /* When nav becomes dark on scroll: keep logo crisp bright white */
+    nav.scrolled .logo-img {
+      filter: brightness(1.15) contrast(1.05);
+    }
+
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 5px;
+      padding: 5px;
+    }
+
+
+    .hamburger span {
+      width: 26px;
+      height: 3px;
+      background: #1a150d;
+      border-radius: 2px;
+      transition: all 0.3s ease;
+    }
+
+
+    nav.scrolled .hamburger span { background: #fff; }
+
+
+    .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    .hamburger.active span:nth-child(2) { opacity: 0; }
+    .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(6px, -6px); }
+
+
+    .nav-links { display: flex; list-style: none; gap: 32px; align-items: center; }
+    .nav-links a {
+      color: #1a150d; text-decoration: none; font-weight: bold;
+      font-size: 0.98rem; position: relative; padding: 6px 0; transition: color 0.3s ease;
+    }
+    nav.scrolled .nav-links a { color: #fff; }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: 0; left: 0; width: 0;
+      height: 2px; background: #e63946; transition: width 0.3s ease;
+    }
+    .nav-links a:hover { color: #e63946; }
+    .nav-links a:hover::after { width: 100%; }
+
+
+    /* ==============================================
+       MOBILE TOP NAV — LOGO SCALES NICELY
+       ============================================== */
+    @media (max-width: 800px) {
+      .hamburger { display: flex; }
+      .nav-links {
+        position: absolute; top: 100%; left: 0; right: 0; flex-direction: column;
+        background: rgba(30, 25, 15, 0.98); max-height: 0; overflow: hidden;
+        transition: max-height 0.35s ease; border-bottom: 1px solid #d4955a;
+      }
+      .nav-links.open { max-height: 300px; }
+      .nav-links li { width: 100%; }
+      .nav-links a {
+        display: block; padding: 15px 25px; color: #fff;
+        border-bottom: 1px solid #443828;
+      }
+      .nav-links a:hover { background: rgba(230, 57, 70, 0.15); color: #e63946; }
+    }
+
+
+    @media (max-width: 500px) {
+      .nav-container { padding: 10px 18px; }
+      .logo-img { height: 40px; } /* Smaller for phones */
+    }
+
+
+    /* ==============================================
+       HERO — CREAM TO ORANGE GRADIENT
+       ============================================== */
+    .hero {
+      min-height: 100vh; display: flex; align-items: center;
+      background: linear-gradient(135deg, #fff8ea 0%, #ffd89b 45%, #ff9f43 100%);
+      padding: 100px 25px 50px;
+    }
+
+
+    .hero-content { max-width: 1200px; width: 100%; margin: 0 auto; }
+    .hero h1 {
+      font-size: clamp(3rem, 7vw, 6rem); line-height: 1;
+      max-width: 850px; margin-bottom: 25px; color: #1a150d;
+    }
+    .hero h1 span { color: #e63946; }
+    .hero p { max-width: 600px; font-size: 1.2rem; color: #3a3020; margin-bottom: 35px; }
+
+
+    .buttons { display: flex; gap: 15px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; padding: 14px 25px; border-radius: 5px;
+      text-decoration: none; font-weight: bold; transition: 0.3s;
+    }
+    .btn-primary { background: #e63946; color: white; }
+    .btn-primary:hover { background: #c92d39; transform: translateY(-2px); }
+    .btn-secondary { border: 2px solid #1a150d; color: #1a150d; }
+    .btn-secondary:hover { background: #1a150d; color: #fff; }
+
+
+    /* ==============================================
+       PAGE SECTIONS
+       ============================================== */
+    section { padding: 90px 25px; }
+    .container { max-width: 1200px; margin: auto; }
+    .section-title { text-align: center; margin-bottom: 50px; }
+    .section-title h2 { font-size: 2.7rem; margin-bottom: 10px; color: #1a150d; }
+    .section-title p { color: #7a6a50; }
+
+
+    /* Services */
+    #services { background: #fff4e0; }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; }
+    .service-card {
+      background: #fffbf3; padding: 35px; border-radius: 10px;
+      border: 1px solid #e8c99b; transition: 0.3s;
+    }
+    .service-card:hover {
+      transform: translateY(-7px); border-color: #e63946;
+      box-shadow: 0 8px 25px rgba(230, 57, 70, 0.1);
+    }
+    .service-icon { font-size: 2.5rem; margin-bottom: 15px; }
+    .service-card h3 { margin-bottom: 10px; font-size: 1.4rem; color: #1a150d; }
+    .service-card p { color: #6a5a40; }
+
+
+    /* About */
+    #about { background: #fff; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .about-image {
+      min-height: 400px; border-radius: 10px;
+      background: linear-gradient(135deg, #ffd89b, #ff9f43);
+      display: flex; align-items: center; justify-content: center; font-size: 7rem;
+    }
+    .about-text h2 { font-size: 2.7rem; margin-bottom: 20px; color: #1a150d; }
+    .about-text p { color: #5a4a30; margin-bottom: 20px; }
+    .check-list { list-style: none; }
+    .check-list li { margin: 12px 0; color: #3a3020; }
+    .check-list li::before { content: "✓"; color: #e63946; font-weight: bold; margin-right: 10px; }
+
+
+    /* Why Us */
+    #why-us { background: #fff4e0; }
+    .features { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .feature { text-align: center; padding: 30px 15px; }
+    .feature strong { display: block; font-size: 1.2rem; margin-top: 10px; color: #1a150d; }
+    .feature span { font-size: 2.5rem; }
+    .feature p { color: #7a6a50; margin-top: 8px; }
+
+
+    /* Reviews */
+    .reviews { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; }
+    .review { background: #fffbf3; padding: 30px; border-radius: 10px; border: 1px solid #e8c99b; }
+    .stars { color: #f59e0b; font-size: 1.2rem; margin-bottom: 15px; }
+    .review p { color: #5a4a30; font-style: italic; margin-bottom: 20px; }
+    .review h4 { color: #1a150d; }
+
+
+    /* Contact */
+    #contact { background: #fff4e0; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; }
+    .contact-info h2 { font-size: 2.5rem; margin-bottom: 20px; color: #1a150d; }
+    .contact-info p { color: #6a5a40; margin-bottom: 25px; }
+    .contact-item { margin: 18px 0; }
+    .contact-item strong { display: block; color: #e63946; margin-bottom: 3px; }
+    .contact-item a { color: #3a3020; text-decoration: underline; }
+    .contact-item a:hover { color: #e63946; }
+
+
+    form {
+      background: #fffbf3; padding: 30px; border-radius: 10px;
+      border: 1px solid #e8c99b;
+    }
+    form h3 { margin-bottom: 20px; color: #1a150d; }
+    input, textarea, select {
+      width: 100%; padding: 14px; margin-bottom: 15px;
+      border: 1px solid #d4b88c; background: #fff8ea;
+      color: #1a150d; border-radius: 5px; outline: none;
+    }
+    input:focus, textarea:focus, select:focus { border-color: #e63946; }
+    textarea { height: 130px; resize: vertical; }
+    form button {
+      width: 100%; padding: 15px; border: none; background: #e63946;
+      color: white; font-weight: bold; border-radius: 5px;
+      cursor: pointer; font-size: 1rem;
+    }
+    form button:hover { background: #c92d39; }
+
+
+    /* ==============================================
+       BOTTOM NAVIGATION BAR
+       ============================================== */
+    .bottom-bar {
+      background: linear-gradient(135deg, #fff4e0, #ffd89b);
+      border-top: 3px solid #ff9f43;
+      padding: 50px 25px 30px;
+      margin-top: 40px;
+    }
+
+
+    .bottom-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 35px;
+    }
+
+
+    .bottom-col h3 {
+      font-size: 1.1rem;
+      color: #1a150d;
+      margin-bottom: 18px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #e63946;
+      display: inline-block;
+    }
+
+
+    .bottom-col ul { list-style: none; }
+    .bottom-col ul li { margin-bottom: 10px; }
+    .bottom-col ul li a {
+      color: #3a3020; text-decoration: none;
+      transition: all 0.25s ease;
+    }
+    .bottom-col ul li a:hover {
+      color: #e63946; padding-left: 5px;
+    }
+
+
+    .bottom-col p {
+      color: #4a3f2f; margin-bottom: 8px; font-size: 0.95rem;
+    }
+    .bottom-col p strong { color: #1a150d; }
+
+
+    .social-links { display: flex; gap: 10px; margin-top: 12px; }
+    .social-links a {
+      background: #ff9f43; color: #fff; width: 38px; height: 38px;
+      border-radius: 50%; display: flex; align-items: center;
+      justify-content: center; text-decoration: none;
+      font-size: 1.1rem; transition: all 0.3s ease;
+    }
+    .social-links a:hover {
+      background: #e63946; transform: translateY(-3px);
+    }
+
+
+    .bottom-bar-bottom {
+      max-width: 1200px; margin: 0 auto; padding-top: 25px;
+      margin-top: 30px; border-top: 1px solid #d4b88c;
+      display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 10px;
+    }
+    .bottom-bar-bottom p { color: #7a6a50; font-size: 0.9rem; }
+
+
+    /* Bottom Bar — Responsive */
+    @media (max-width: 900px) {
+      .bottom-container { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 500px) {
+      .bottom-container { grid-template-columns: 1fr; }
+      .bottom-bar-bottom { flex-direction: column; text-align: center; }
+    }
+
+
+    /* Mobile grid stacking */
+    @media (max-width: 800px) {
+      .services-grid, .reviews, .features { grid-template-columns: 1fr; }
+      .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .about-image { min-height: 250px; }
+      .hero h1 { font-size: 3.5rem; }
+      section { padding: 70px 20px; }
+    }
+  </style>
+</head>
+
+
+<body>
+
+
+  <!-- TOP NAVIGATION — ONLY YOUR LOGO (NO TEXT / NO DOLA AI) -->
+  <nav id="navbar">
+    <div class="nav-container">
+      <a href="#home" class="logo">
+        <!-- SAVE YOUR LOGO AS logo.png AND PUT IN SAME FOLDER -->
+        <img src="New Chat.png" alt="Racer Performance Autos — Professional Car Repairs" class="logo-img">
+      </a>
+      <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>Your car.<br><span>10 second car not a 10 minute car.</span></h1>
+      <p>Professional vehicle servicing and repairs you can trust. Quality workmanship, honest advice and competitive prices.</p>
+      <div class="buttons">
+        <a href="#contact" class="btn btn-primary">Book a Repair</a>
+        <a href="tel:01234567890" class="btn btn-secondary">Call Us</a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="container">
+      <div class="section-title">
+        <h2>Our Services</h2>
+        <p>Keeping your vehicle safe, reliable and road-ready.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card"><div class="service-icon">🔧</div><h3>Car Servicing</h3><p>Regular servicing to keep your vehicle performing at its best.</p></div>
+        <div class="service-card"><div class="service-icon">🛑</div><h3>Brakes</h3><p>Brake inspections, pad replacement and complete brake repairs.</p></div>
+        <div class="service-card"><div class="service-icon">🔍</div><h3>Diagnostics</h3><p>Modern diagnostic equipment to quickly identify vehicle problems.</p></div>
+        <div class="service-card"><div class="service-icon">⚙️</div><h3>Engine Repairs</h3><p>Professional engine inspection, maintenance and repairs.</p></div>
+        <div class="service-card"><div class="service-icon">🛞</div><h3>Tyres</h3><p>Tyre checks, replacements and fitting to keep you safely on the road.</p></div>
+        <div class="service-card"><div class="service-icon">🚗</div><h3>MOT Preparation</h3><p>Comprehensive checks to help prepare your vehicle for its MOT.</p></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-image">🔧</div>
+        <div class="about-text">
+          <h2>Quality work. Honest service.</h2>
+          <p>At Eastside Auto Repairs, we believe looking after your car shouldn't be complicated.</p>
+          <p>Our experienced mechanics provide reliable repairs and servicing while keeping you informed every step of the way.</p>
+          <ul class="check-list">
+            <li>Experienced mechanics</li>
+            <li>Competitive prices</li>
+            <li>Quality parts</li>
+            <li>Friendly, honest advice</li>
+            <li>Work completed to a high standard</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- WHY US -->
+  <section id="why-us">
+    <div class="container">
+      <div class="section-title">
+        <h2>Why Choose Us?</h2>
+        <p>A garage you can rely on.</p>
+      </div>
+      <div class="features">
+        <div class="feature"><span>⭐</span><strong>Trusted Service</strong><p>Friendly and professional service.</p></div>
+        <div class="feature"><span>💷</span><strong>Fair Prices</strong><p>Competitive pricing with no surprises.</p></div>
+        <div class="feature"><span>🔧</span><strong>Expert Repairs</strong><p>Experienced mechanics and quality workmanship.</p></div>
+        <div class="feature"><span>⚡</span><strong>Fast Turnaround</strong><p>We aim to get you back on the road quickly.</p></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- REVIEWS -->
+  <section>
+    <div class="container">
+      <div class="section-title">
+        <h2>What Our Customers Say</h2>
+        <p>Real service. Real people.</p>
+      </div>
+      <div class="reviews">
+        <div class="review"><div class="stars">★★★★★</div><p>"Really helpful and friendly. They explained everything clearly and got my car sorted quickly."</p><h4>— James</h4></div>
+        <div class="review"><div class="stars">★★★★★</div><p>"Great service and a very reasonable price. I'll definitely be coming back."</p><h4>— Sarah</h4></div>
+        <div class="review"><div class="stars">★★★★★</div><p>"Professional from start to finish. My car was repaired exactly when they said it would be."</p><h4>— Michael</h4></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-title">
+        <h2>Get In Touch</h2>
+        <p>Need a mechanic? Send us a message or give us a call.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h2>Contact Us</h2>
+          <div class="contact-item"><strong>📞 Phone</strong><a href="tel:01234567890">01234 567890</a></div>
+          <div class="contact-item"><strong>✉️ Email</strong><a href="mailto:hello@eastsideauto.co.uk">hello@eastsideauto.co.uk</a></div>
+          <div class="contact-item">
+            <strong>📍 Address</strong>
+            <a href="https://www.google.com/maps/search/?api=1&query=123+Industrial+Estate+Your+Town+UK" target="_blank">
+              123 Industrial Estate<br>Your Town<br>UK
+            </a>
+          </div>
+          <div class="contact-item"><strong>🕐 Opening Hours</strong>Monday – Friday: 8:00 – 18:00<br>Saturday: 9:00 – 15:00<br>Sunday: Closed</div>
+        </div>
+
+
+        <form action="https://formspree.io/f/REPLACE_WITH_YOUR_CODE" method="POST">
+          <h3>Request a Booking</h3>
+          <input type="text" name="name" placeholder="Your name" required>
+          <input type="tel" name="phone" placeholder="Phone number" required>
+          <input type="email" name="email" placeholder="Email address" required>
+          <select name="service" required>
+            <option value="">Select a service</option>
+            <option>Car Servicing</option>
+            <option>Brake Repairs</option>
+            <option>Diagnostics</option>
+            <option>Engine Repairs</option>
+            <option>Tyres</option>
+            <option>MOT Preparation</option>
+            <option>Other</option>
+          </select>
+          <textarea name="message" placeholder="Tell us about your vehicle..."></textarea>
+          <button type="submit">Send Booking Request</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- FOOTER -->
+  <footer class="bottom-bar">
+    <div class="bottom-container">
+
+      <div class="bottom-col">
+        <h3>Quick Links</h3>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#services">Our Services</a></li>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </div>
+
+      <div class="bottom-col">
+        <h3>Services</h3>
+        <ul>
+          <li><a href="#services">Car Servicing</a></li>
+          <li><a href="#services">Brake Repairs</a></li>
+          <li><a href="#services">Engine Diagnostics</a></li>
+          <li><a href="#services">MOT Preparation</a></li>
+        </ul>
+      </div>
+
+      <div class="bottom-col">
+        <h3>Contact</h3>
+        <p><strong>📞</strong> <a href="tel:01234567890" style="color:inherit; text-decoration:none;">01234 567890</a></p>
+        <p><strong>✉️</strong> <a href="mailto:hello@eastsideauto.co.uk" style="color:inherit; text-decoration:none;">hello@eastsideauto.co.uk</a></p>
+        <p><strong>📍</strong> 123 Industrial Estate<br>Your Town, UK</p>
+      </div>
+
+      <div class="bottom-col">
+        <h3>Hours</h3>
+        <p><strong>Mon – Fri:</strong> 8:00 – 18:00</p>
+        <p><strong>Saturday:</strong> 9:00 – 15:00</p>
+        <p><strong>Sunday:</strong> Closed</p>
+        <div class="social-links">
+          <a href="#" target="_blank" title="Facebook">f</a>
+          <a href="#" target="_blank" title="Instagram">i</a>
+          <a href="#" target="_blank" title="Google Reviews">G</a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="bottom-bar-bottom">
+      <p>© 2026 Racer Performance Autos. All rights reserved.</p>
+      <p>Honest service. Fair prices. Quality work.</p>
+    </div>
+  </footer>
+
+
+  <!-- JAVASCRIPT -->
+  <script>
+    const navbar = document.getElementById('navbar');
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+
+    // Transparent nav → solid when scrolling
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 80) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+    });
+
+    // Hamburger toggle
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('active');
+      navLinks.classList.toggle('open');
+    });
+
+    // Close menu when clicking a link
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        navLinks.classList.remove('open');
+      });
+    });
+  </script>
+
+</body>
+</html>
